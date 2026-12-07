@@ -5,12 +5,12 @@
 class Tb < Formula
   desc "a CLI for running services on a development machine"
   homepage ""
-  version "3.19.3"
+  version "3.20.0"
 
   on_macos do
-    if Hardware::CPU.intel?
-      url "https://github.com/TouchBistro/tb/releases/download/3.19.3/tb_Darwin_x86_64.tar.gz"
-      sha256 "aa139b01d84b88214745ea1695a522c476b7f55f153ccb3b4879792bbc680571"
+    if Hardware::CPU.arm?
+      url "https://github.com/TouchBistro/tb/releases/download/3.20.0/tb_Darwin_arm64.tar.gz"
+      sha256 "73bd5ddace195289def5ac9db45390d431d5297556b45a5bc803d0054fe17ba7"
 
       def install
         bin.install "tb"
@@ -18,9 +18,9 @@ class Tb < Formula
         zsh_completion.install "artifacts/_tb"
       end
     end
-    if Hardware::CPU.arm?
-      url "https://github.com/TouchBistro/tb/releases/download/3.19.3/tb_Darwin_arm64.tar.gz"
-      sha256 "0de9b3e1db64235136765a8c9a6e3d6d77f68e412eca372c081066e2790f474f"
+    if Hardware::CPU.intel?
+      url "https://github.com/TouchBistro/tb/releases/download/3.20.0/tb_Darwin_x86_64.tar.gz"
+      sha256 "628e6b43b11df9288ee2adfdccbd11182d55169a799763ebc8e68cd69a32a7ed"
 
       def install
         bin.install "tb"
@@ -31,9 +31,9 @@ class Tb < Formula
   end
 
   on_linux do
-    if Hardware::CPU.intel?
-      url "https://github.com/TouchBistro/tb/releases/download/3.19.3/tb_Linux_x86_64.tar.gz"
-      sha256 "eda50cb5376f631abbe6ca203e56ec1320c27af23ae684e611dcd5c26b2ad1e4"
+    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
+      url "https://github.com/TouchBistro/tb/releases/download/3.20.0/tb_Linux_arm64.tar.gz"
+      sha256 "4a561d4b0cc96d91a93fa3c76ba708ff67bfeea2e2bc83fd66df2ae2aafc7fdf"
 
       def install
         bin.install "tb"
@@ -41,9 +41,9 @@ class Tb < Formula
         zsh_completion.install "artifacts/_tb"
       end
     end
-    if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/TouchBistro/tb/releases/download/3.19.3/tb_Linux_arm64.tar.gz"
-      sha256 "a21e61c2f9c6e213fae881eec68eae0ed5f37a4d7363e436cf8903a28a70c0a8"
+    if Hardware::CPU.intel?
+      url "https://github.com/TouchBistro/tb/releases/download/3.20.0/tb_Linux_x86_64.tar.gz"
+      sha256 "2beb20bba4fdb89686c926c38215e343a009945a58bdf6b2452edd39e45fd09c"
 
       def install
         bin.install "tb"
